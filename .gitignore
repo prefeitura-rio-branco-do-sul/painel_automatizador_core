@@ -1,22 +1,28 @@
-# Byte-compiled / optimized / DLL files
+# Caches Python
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
 
-# C extensions
-*.so
-
-# Distribution / packaging
-dist/
-build/
-*.egg-info/
-
-# Environments
-.env
-.venv
-env/
+# Ambientes virtuais
 venv/
+env/
+.venv/
 
-# Logs
+# Logs locais
 logs/
 *.log
+
+# Caches locais e credenciais
+credentials/
+credentials.json
+chrome_profile/
+webview2_user/
+webview2_admin/
+temp/
+
+# Sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

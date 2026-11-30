@@ -1,11 +1,21 @@
 {
   "name": "painel_automatizador_core",
   "version": "1.0.0",
-  "description": "Núcleo compartilhado desktop para inicialização, monitor virtual e transmissão de painéis da Prefeitura de Rio Branco do Sul",
-  "main": "src/core/base_config.py",
+  "description": "Núcleo desktop compartilhado para automação, monitor virtual e transmissão Google Cast de painéis da Prefeitura de Rio Branco do Sul",
   "scripts": {
     "test": "python -m compileall src"
   },
-  "author": "Departamento de Tecnologia da Informação (DETEC)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prefeitura-rio-branco-do-sul/painel_automatizador_core.git"
+  },
+  "keywords": [
+    "painel",
+    "prefeitura-rio-branco-do-sul",
+    "virtual-display",
+    "google-cast",
+    "core"
+  ],
+  "author": "Departamento de Tecnologia da Informação (DETEC) - Prefeitura Municipal de Rio Branco do Sul",
   "license": "MIT"
 }
