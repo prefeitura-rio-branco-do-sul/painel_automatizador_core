@@ -1,0 +1,182 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-image: url("https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll/cache/idspaiele_dll/res/__3587E3128E764997C49FFA58.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.content-box {
+    background: white;
+    padding: 26px 28px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.title, .subtitle {
+    font-family: "Exo 2", sans-serif;
+    text-align: center; 
+    font-style: italic;
+}
+
+.title {
+    color: #b12555;
+    font-weight: 600;
+    margin-top: 6px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #696969;
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.logo {
+    display: block;
+    margin: 0 auto 10px auto;
+    width: 145px;
+    max-width: 60%;
+    height: auto;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.select-with-action {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+}
+
+.select-with-action select {
+    flex: 1;
+    min-width: 0;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #696969;
+    cursor: pointer;
+}
+
+.checkbox-container input {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #02525c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+button.btn-icon {
+    width: 40px;
+    margin-top: 0;
+    padding: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+button:hover {
+    background: #013b42;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Adaptação automática para telas/janelas com altura reduzida */
+@media (max-height: 680px) {
+    body {
+        padding: 10px;
+    }
+
+    .content-box {
+        padding: 18px 20px;
+    }
+
+    .logo {
+        width: 115px;
+        margin-bottom: 6px;
+    }
+
+    .field {
+        margin-bottom: 10px;
+    }
+
+    label {
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    input, select, textarea {
+        padding: 8px;
+        font-size: 12.5px;
+    }
+
+    .checkbox-container {
+        margin: 8px 0;
+        font-size: 12.5px;
+    }
+
+    button {
+        padding: 9px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "painel_automatizador_core",
+  "version": "1.0.0",
+  "description": "Núcleo compartilhado desktop para inicialização, monitor virtual e transmissão de painéis da Prefeitura de Rio Branco do Sul",
+  "main": "src/core/base_config.py",
+  "scripts": {
+    "test": "python -m compileall src"
+  },
+  "author": "Departamento de Tecnologia da Informação (DETEC)",
+  "license": "MIT"
+}
