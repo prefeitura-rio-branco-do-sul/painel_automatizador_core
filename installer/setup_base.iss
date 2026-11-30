@@ -3,7 +3,7 @@
 #endif
 
 #ifndef UrlExtensaoPadrao
-#define UrlExtensaoPadrao "https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids_estilo/main/updates.xml"
+#define UrlExtensaoPadrao "https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids/main/updates.xml"
 #endif
 
 #ifndef IdExtensaoPadrao
