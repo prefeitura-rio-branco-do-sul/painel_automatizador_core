@@ -41,6 +41,26 @@ class BaseConfig:
         """
         return getattr(sys, "frozen", False) or "__compiled__" in globals()
 
+    @staticmethod
+    def is_network_path(path: str) -> bool:
+        """
+        Verifica se o caminho reside em um compartilhamento de rede (UNC ou unidade mapeada SMB).
+        Chrome e Edge WebView2 exigem disco local NTFS para locks de perfil e bancos SQLite.
+        """
+        if not path:
+            return False
+        abs_path = os.path.abspath(path)
+        if abs_path.startswith("\\\\"):
+            return True
+        drive = os.path.splitdrive(abs_path)[0]
+        if not drive:
+            return False
+        try:
+            # DRIVE_REMOTE = 4
+            return ctypes.windll.kernel32.GetDriveTypeW(drive + "\\") == 4
+        except Exception:
+            return False
+
     @classmethod
     def _project_root(cls) -> str:
         """
@@ -348,11 +368,18 @@ class BaseConfig:
     def get_browser_profile_path(cls, app_folder_name: str | None = None) -> str:
         folder = app_folder_name or cls.APP_DATA_FOLDER_NAME
         if cls.is_compiled():
-            base_dir = os.path.join(os.environ.get("PROGRAMDATA", r"C:\ProgramData"), folder)
+            profile_dir = os.path.join(os.environ.get("PROGRAMDATA", r"C:\ProgramData"), folder, "chrome_profile")
         else:
-            base_dir = cls._project_root()
+            project_root = cls._project_root()
+            if cls.is_network_path(project_root):
+                profile_dir = os.path.join(
+                    os.environ.get("LOCALAPPDATA", os.path.expanduser("~")),
+                    folder,
+                    "dev_chrome_profile",
+                )
+            else:
+                profile_dir = os.path.join(project_root, "chrome_profile")
 
-        profile_dir = os.path.join(base_dir, "chrome_profile")
         try:
             os.makedirs(profile_dir, exist_ok=True)
         except OSError:
@@ -387,7 +414,15 @@ class BaseConfig:
         if cls.is_compiled():
             primary_path = os.path.join(os.environ.get("PROGRAMDATA", r"C:\ProgramData"), folder, subfolder)
         else:
-            primary_path = os.path.join(cls._project_root(), f".{subfolder}")
+            project_root = cls._project_root()
+            if cls.is_network_path(project_root):
+                primary_path = os.path.join(
+                    os.environ.get("LOCALAPPDATA", os.path.expanduser("~")),
+                    folder,
+                    f"dev_{subfolder}",
+                )
+            else:
+                primary_path = os.path.join(project_root, f".{subfolder}")
 
         try:
             os.makedirs(primary_path, exist_ok=True)
