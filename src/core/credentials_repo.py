@@ -103,15 +103,18 @@ class CredentialsRepository:
                     data["senha"] = decrypted_pass
                     if "dispositivo_cast" not in data:
                         data["dispositivo_cast"] = ""
+                    if "unidade_label" not in data:
+                        data["unidade_label"] = ""
 
                     # Migra automaticamente para o caminho global da máquina e/ou atualiza a chave DPAPI para escopo da máquina
                     if path != primary_path or data.get("scope") != "machine":
                         try:
                             CredentialsRepository.save(
-                                data.get("usuario", ""), 
-                                data.get("senha", ""), 
+                                data.get("usuario", ""),
+                                data.get("senha", ""),
                                 data.get("unidade", ""),
-                                data.get("dispositivo_cast", "")
+                                data.get("dispositivo_cast", ""),
+                                unidade_label=data.get("unidade_label", ""),
                             )
                             log.info("Credenciais migradas automaticamente para o escopo global do computador.")
                         except Exception:
@@ -121,29 +124,30 @@ class CredentialsRepository:
                 except Exception:
                     continue
 
-        return {"usuario": "", "senha": "", "unidade": "", "dispositivo_cast": ""}
+        return {"usuario": "", "senha": "", "unidade": "", "unidade_label": "", "dispositivo_cast": ""}
 
     @staticmethod
-    def save(user: str, password: str, unidade: str, dispositivo_cast: str = ""):
+    def save(
+        user: str,
+        password: str,
+        unidade: str,
+        dispositivo_cast: str = "",
+        unidade_label: str = "",
+    ):
         """
         Criptografa a senha no escopo da máquina (CRYPTPROTECT_LOCAL_MACHINE) e grava as credenciais
         para todos os usuários do computador.
-
-        Args:
-            user (str): Nome do usuário.
-            password (str): Senha do usuário.
-            unidade (str): Unidade do usuário.
-            dispositivo_cast (str): Nome da TV / dispositivo Cast selecionado.
         """
         path = Config.get_storage_path()
         secure_password = CredentialsRepository._encrypt(password)
-        
+
         data = {
             "usuario": user,
             "senha": secure_password,
             "unidade": unidade,
+            "unidade_label": unidade_label,
             "dispositivo_cast": dispositivo_cast,
-            "scope": "machine"
+            "scope": "machine",
         }
         
         try:

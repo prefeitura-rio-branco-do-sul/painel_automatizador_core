@@ -4,15 +4,11 @@ from core.src.ui.base_api import BaseWebviewAPI
 from core.src.utils.template_engine import TemplateEngine
 from core.src.drivers.virtual_display import VirtualDisplayManager
 
+
 class ConfigAdminAPI(BaseWebviewAPI):
     def save_settings(self, url: str, extension_url: str = "", extension_id: str = ""):
         """
         Recebe os dados da interface HTML e salva no registro do Windows.
-        
-        Args:
-            url (str): A URL do sistema alvo.
-            extension_url (str): A URL de atualização (updates.xml) da extensão.
-            extension_id (str): O ID da extensão no Chrome.
         """
         success = Config.save_app_config(url, extension_url, extension_id)
         if success:
@@ -24,20 +20,21 @@ class ConfigAdminAPI(BaseWebviewAPI):
     def toggle_virtual_monitor(self, action: str):
         """
         Recebe o comando da interface HTML para ligar/desligar o driver.
-        
-        Args:
-            action (str): "LIGAR" para ativar o driver, "DESLIGAR" para desativar.
         """
         sucesso = False
         if action == "LIGAR":
             sucesso = VirtualDisplayManager.enable_driver()
         elif action == "DESLIGAR":
             sucesso = VirtualDisplayManager.disable_driver()
-            
+
         if sucesso:
-            self.show_alert(f"Comando executado! O monitor virtual foi {action.lower()} com sucesso. Reinicie a aplicação para visualizar.")
+            self.show_alert(
+                f"Comando executado! O monitor virtual foi {action.lower()} com sucesso. Reinicie a aplicação para visualizar."
+            )
         else:
-            self.show_alert("Erro. Verifique se o driver já foi instalado na máquina e se possui permissão de Administrador.")
+            self.show_alert(
+                "Erro. Verifique se o driver já foi instalado na máquina e se possui permissão de Administrador."
+            )
 
     def check_for_updates(self):
         """
@@ -51,7 +48,7 @@ class ConfigAdminAPI(BaseWebviewAPI):
                 "version": info["version"],
                 "name": info["name"],
                 "notes": info["notes"],
-                "size_mb": round(info["size"] / (1024 * 1024), 1) if info.get("size") else 0
+                "size_mb": round(info["size"] / (1024 * 1024), 1) if info.get("size") else 0,
             }
         return {"available": False, "version": Config.APP_VERSION}
 
@@ -61,10 +58,13 @@ class ConfigAdminAPI(BaseWebviewAPI):
         """
         import threading
         from core.src.services.updater import UpdaterService
+
         def _bg():
             UpdaterService.run_auto_update_flow(restart_args=["--config"])
+
         threading.Thread(target=_bg, daemon=True).start()
         return True
+
 
 class AdminWindowManager:
     @staticmethod
@@ -75,18 +75,27 @@ class AdminWindowManager:
         api = ConfigAdminAPI()
         current_config = Config.get_app_config()
         status_driver = VirtualDisplayManager.status_driver()
-        
+
+        logo_url = getattr(Config, "LOGO_URL", "")
+        logo_html = f'<img src="{logo_url}" alt="Logo" class="logo">' if logo_url else ""
+        bg_url = getattr(Config, "BACKGROUND_IMAGE_URL", "")
+        bg_style = f'body {{ background-image: url("{bg_url}"); }}' if bg_url else ""
+
         html_content = TemplateEngine.render(
-            "admin.html", 
+            "admin.html",
             "base.css",
             "admin.js",
             {
+                "LOGO_HTML": logo_html,
+                "BACKGROUND_STYLE": bg_style,
+                "URL_LABEL": getattr(Config, "ADMIN_URL_LABEL", "URL Base do Painel"),
+                "DEFAULT_EXTENSION_ID": getattr(Config, "DEFAULT_EXTENSION_ID", ""),
                 "CURRENT_URL": current_config.get("url", ""),
                 "CURRENT_EXTENSION_URL": current_config.get("extension_url", ""),
                 "CURRENT_EXTENSION_ID": current_config.get("extension_id", ""),
                 "STATUS_DRIVER": status_driver,
-                "APP_VERSION": Config.APP_VERSION
-            }
+                "APP_VERSION": Config.APP_VERSION,
+            },
         )
 
         admin_data_dir = Config.get_webview_data_dir(admin=True)
@@ -98,6 +107,6 @@ class AdminWindowManager:
             width=win_w,
             height=win_h,
             resizable=True,
-            min_size=(380, 500)
+            min_size=(380, 500),
         )
         webview.start(private_mode=False, storage_path=admin_data_dir)

@@ -1,13 +1,17 @@
 #ifndef UrlPainelPadrao
-#define UrlPainelPadrao "https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll"
+#define UrlPainelPadrao ""
 #endif
 
 #ifndef UrlExtensaoPadrao
-#define UrlExtensaoPadrao "https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids/main/updates.xml"
+#define UrlExtensaoPadrao ""
 #endif
 
 #ifndef IdExtensaoPadrao
-#define IdExtensaoPadrao "gclbcjhjbpibjakacaakcgdomkkefmaj"
+#define IdExtensaoPadrao ""
+#endif
+
+#ifndef ExtensionForcelistSlot
+#define ExtensionForcelistSlot "1"
 #endif
 
 #ifndef VddSourceDir
@@ -63,8 +67,8 @@ Root: HKLM64; Subkey: "Software\{#NomePublisher}\{#NomeInstalador}"; ValueType: 
 Root: HKLM64; Subkey: "Software\{#NomePublisher}\{#NomeInstalador}"; ValueType: string; ValueName: "IdExtensao"; ValueData: "{code:GetIdExtensao}"; Flags: uninsdeletekey
 
 ; Diretivas de política para o Google Chrome e Microsoft Edge carregarem a extensão automaticamente
-Root: HKLM64; Subkey: "Software\Policies\Google\Chrome\ExtensionInstallForcelist"; ValueType: string; ValueName: "1"; ValueData: "{code:GetExtensionForcelistEntry}"; Flags: uninsdeletevalue; Check: HasExtensionConfigured
-Root: HKLM64; Subkey: "Software\Policies\Microsoft\Edge\ExtensionInstallForcelist"; ValueType: string; ValueName: "1"; ValueData: "{code:GetExtensionForcelistEntry}"; Flags: uninsdeletevalue; Check: HasExtensionConfigured
+Root: HKLM64; Subkey: "Software\Policies\Google\Chrome\ExtensionInstallForcelist"; ValueType: string; ValueName: "{#ExtensionForcelistSlot}"; ValueData: "{code:GetExtensionForcelistEntry}"; Flags: uninsdeletevalue; Check: HasExtensionConfigured
+Root: HKLM64; Subkey: "Software\Policies\Microsoft\Edge\ExtensionInstallForcelist"; ValueType: string; ValueName: "{#ExtensionForcelistSlot}"; ValueData: "{code:GetExtensionForcelistEntry}"; Flags: uninsdeletevalue; Check: HasExtensionConfigured
 
 [Run]
 Filename: "certutil.exe"; Parameters: "-addstore ""TrustedPublisher"" ""{app}\bin\vdd\mttvdd.cat"""; WorkingDir: "{app}\bin\vdd"; StatusMsg: "Aprovando certificado de hardware..."; Flags: runhidden

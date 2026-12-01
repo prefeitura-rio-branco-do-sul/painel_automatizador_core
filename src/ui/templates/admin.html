@@ -12,15 +12,16 @@
 <body>
     <style>
         {{CSS_CONTENT}}
+        {{BACKGROUND_STYLE}}
     </style>
     <div class="content-box">
-        <img src="https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll/cache/idspaiele_dll/res/__9DC5026FCACE651F689369A7.png" alt="Logo" class="logo">
+        {{LOGO_HTML}}
         <h2 class="title">Acesso Administrativo Local</h2>
 
         <p class="subtitle">Alterações aqui refletirão no Registro do Windows (HKLM) desta máquina.</p>
         
         <div class="field">
-            <label>URL Base do Painel (idspaiele.dll)</label>
+            <label>{{URL_LABEL}}</label>
             <input type="text" id="url" value="{{CURRENT_URL}}">
         </div>
 
@@ -31,7 +32,7 @@
 
         <div class="field">
             <label>ID da Extensão no Chrome (Padrão / Opcional)</label>
-            <input type="text" id="extension_id" value="{{CURRENT_EXTENSION_ID}}" placeholder="gclbcjhjbpibjakacaakcgdomkkefmaj">
+            <input type="text" id="extension_id" value="{{CURRENT_EXTENSION_ID}}" placeholder="{{DEFAULT_EXTENSION_ID}}">
         </div>
 
         <button id="btnSalvar">Gravar no Registro</button>

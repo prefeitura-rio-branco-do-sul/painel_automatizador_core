@@ -49,10 +49,11 @@ class UpdaterService:
         api_url = f"https://api.github.com/repos/{target_repo}/releases/latest"
         log.info(f"Verificando atualizações em '{api_url}' (Versão atual: v{current_version_str})...")
 
+        user_agent = getattr(Config, "UPDATER_USER_AGENT", "PMRBS-PainelAutomatizador-Updater")
         req = urllib.request.Request(
             api_url,
             headers={
-                "User-Agent": "PMRBS-InicializadorPainelIDS-Updater",
+                "User-Agent": user_agent,
                 "Accept": "application/vnd.github.v3+json",
             }
         )
@@ -138,10 +139,11 @@ class UpdaterService:
 
         log.info(f"Iniciando download do instalador: {filename} a partir de {download_url}...")
 
+        user_agent = getattr(Config, "UPDATER_USER_AGENT", "PMRBS-PainelAutomatizador-Updater")
         req = urllib.request.Request(
             download_url,
             headers={
-                "User-Agent": "PMRBS-InicializadorPainelIDS-Updater",
+                "User-Agent": user_agent,
                 "Accept": "application/octet-stream"
             }
         )

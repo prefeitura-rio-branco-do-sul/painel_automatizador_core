@@ -2,6 +2,19 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.1.0] - 2026-12-01
+
+### Adicionado
+- Novo serviço compartilhado `BrowserSessionRunner` (`src/services/browser_runner.py`) consolidando abertura do Chromium persistente, posicionamento em monitor virtual, tela cheia via CDP e espelhamento Google Cast (`CastService`), delegando apenas o fluxo específico de login/navegação via callback.
+- Métodos compartilhados em `BaseWebviewAPI` (`ask_admin_config`, `load_initial_data`, `fetch_cast_devices`).
+- Suporte multi-extensão seguro em `ExtensionInstallForcelist` (localização dinâmica de slot por ID da extensão em `BaseConfig.set_extension_force_policy` e `#define ExtensionForcelistSlot` em `installer/setup_base.iss`), permitindo convivência de IDS e Gesuas na mesma máquina sem conflito.
+- Suporte opcional ao campo `unidade_label` no `CredentialsRepository` (para sistemas com par valor/rótulo de atribuição, como o Gesuas), mantendo retrocompatibilidade total com o IDS.
+- Helper `configure_logger_app()` em `src/core/logger.py`.
+
+### Modificado
+- `BaseConfig` promovido integralmente para `@classmethod` (leitura/gravação HKLM, diretórios de perfil, updates, WebView2, templates e estáticos), eliminando duplicação de centenas de linhas nas subclasses.
+- Removidas todas as referências hardcoded ao IDS de `logger.py`, `updater.py`, `admin.html`, `base.css` e `setup_base.iss`.
+
 ## [1.0.0] - 2026-11-30
 
 ### Adicionado
