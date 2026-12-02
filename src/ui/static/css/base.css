@@ -1,3 +1,23 @@
+:root {
+    --app-font-family: 'Roboto', Arial, sans-serif;
+    --app-title-font: 'Exo 2', sans-serif;
+    --app-bg-color: #0f3d28;
+    --app-bg-image: linear-gradient(135deg, #0b3b24 0%, #14532d 48%, #1d6199 100%);
+    --app-card-bg: #ffffff;
+    --app-card-radius: 8px;
+    --app-card-max-width: 380px;
+    --app-card-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+    --app-title-color: #14532d;
+    --app-subtitle-color: #696969;
+    --app-label-color: #666666;
+    --app-primary-color: #02525c;
+    --app-primary-hover: #013b42;
+    --app-input-border: #cccccc;
+    --app-input-focus: #02525c;
+    --app-logo-width: 145px;
+    --app-logo-max-width: 65%;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -9,9 +29,9 @@ html, body {
 }
 
 body {
-    font-family: 'Roboto', Arial, sans-serif;
-    background-color: #0f3d28;
-    background-image: linear-gradient(135deg, #0b3b24 0%, #14532d 48%, #1d6199 100%);
+    font-family: var(--app-font-family);
+    background-color: var(--app-bg-color);
+    background-image: var(--app-bg-image);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -24,30 +44,30 @@ body {
 }
 
 .content-box {
-    background: white;
+    background: var(--app-card-bg);
     padding: 26px 28px;
-    border-radius: 8px;
+    border-radius: var(--app-card-radius);
     width: 100%;
-    max-width: 380px;
+    max-width: var(--app-card-max-width);
     margin: auto;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+    box-shadow: var(--app-card-shadow);
 }
 
 .title, .subtitle {
-    font-family: "Exo 2", sans-serif;
-    text-align: center; 
+    font-family: var(--app-title-font);
+    text-align: center;
     font-style: italic;
 }
 
 .title {
-    color: #b12555;
+    color: var(--app-title-color);
     font-weight: 600;
     margin-top: 6px;
     margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #696969;
+    color: var(--app-subtitle-color);
     font-size: 14px;
     margin-top: 0;
     margin-bottom: 18px;
@@ -55,10 +75,11 @@ body {
 
 .logo {
     display: block;
-    margin: 0 auto 10px auto;
-    width: 145px;
-    max-width: 60%;
+    margin: 0 auto 12px auto;
+    width: var(--app-logo-width);
+    max-width: var(--app-logo-max-width);
     height: auto;
+    cursor: pointer;
 }
 
 .field {
@@ -68,7 +89,7 @@ body {
 label {
     display: block;
     margin-bottom: 5px;
-    color: #666;
+    color: var(--app-label-color);
     font-size: 14px;
     font-weight: bold;
 }
@@ -77,10 +98,16 @@ input, select, textarea {
     width: 100%;
     max-width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--app-input-border);
     border-radius: 4px;
     box-sizing: border-box;
     font-size: 13px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--app-input-focus);
 }
 
 .select-with-action {
@@ -99,7 +126,7 @@ input, select, textarea {
     align-items: center;
     margin: 12px 0;
     font-size: 13px;
-    color: #696969;
+    color: var(--app-subtitle-color);
     cursor: pointer;
 }
 
@@ -112,7 +139,7 @@ input, select, textarea {
 button {
     width: 100%;
     padding: 10px;
-    background: #02525c;
+    background: var(--app-primary-color);
     color: white;
     border: none;
     border-radius: 4px;
@@ -120,6 +147,7 @@ button {
     font-size: 15px;
     margin-top: 5px;
     font-weight: bold;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
 button.btn-icon {
@@ -134,7 +162,7 @@ button.btn-icon {
 }
 
 button:hover {
-    background: #013b42;
+    background: var(--app-primary-hover);
 }
 
 button:disabled {
@@ -153,7 +181,7 @@ button:disabled {
     }
 
     .logo {
-        width: 115px;
+        width: calc(var(--app-logo-width) * 0.8);
         margin-bottom: 6px;
     }
 

@@ -1,6 +1,6 @@
 {
   "name": "painel_automatizador_core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Núcleo desktop compartilhado para automação, monitor virtual e transmissão Google Cast de painéis da Prefeitura de Rio Branco do Sul",
   "scripts": {
     "test": "python -m compileall src"

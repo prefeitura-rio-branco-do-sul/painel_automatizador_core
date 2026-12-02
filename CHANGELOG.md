@@ -2,6 +2,15 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.2.0] - 2026-12-02
+
+### Adicionado
+- Arquitetura de estilos em 2 camadas: `base.css` parametrizado com tokens CSS (`:root`) no core + injeção automática de `theme.css` específico de cada sistema pelo `TemplateEngine.render()`, aplicada tanto na tela de login quanto na tela de administração (`admin.html`).
+- Detecção automática de compartilhamentos de rede SMB/UNC (`BaseConfig.is_network_path`) redirecionando `chrome_profile` e `webview2` para disco local NTFS em ambiente de desenvolvimento.
+
+### Corrigido
+- Adicionado `chromium_sandbox=True` em `BrowserSessionRunner` e `--no-sandbox`/`--enable-automation` em `get_cast_ignore_default_args()`, eliminando definitivamente a barra de aviso de flag não suportada no Google Chrome.
+
 ## [1.1.0] - 2026-12-01
 
 ### Adicionado

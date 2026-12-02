@@ -29,6 +29,7 @@ class BaseConfig:
     ADMIN_URL_LABEL = "URL Base do Painel"
     LOGO_URL = ""
     BACKGROUND_IMAGE_URL = ""
+    THEME_CSS_NAME = "theme.css"
     UPDATER_USER_AGENT = "PMRBS-PainelAutomatizador-Updater"
 
     CHROME_FORCELIST_PATH = r"SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist"
