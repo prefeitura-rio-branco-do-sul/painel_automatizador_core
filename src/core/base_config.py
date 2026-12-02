@@ -478,6 +478,8 @@ class BaseConfig:
     @staticmethod
     def get_cast_ignore_default_args() -> list[str]:
         return [
+            "--no-sandbox",
+            "--enable-automation",
             "--disable-background-networking",
             "--disable-component-extensions-with-background-pages",
             "--disable-default-apps",

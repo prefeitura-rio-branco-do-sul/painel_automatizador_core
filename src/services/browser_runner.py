@@ -41,6 +41,7 @@ class BrowserSessionRunner:
             browser_kwargs = {
                 "user_data_dir": user_data_dir,
                 "headless": False,
+                "chromium_sandbox": True,
                 "viewport": {"width": 1920, "height": 1080},
                 "ignore_default_args": Config.get_cast_ignore_default_args(),
                 "args": [
