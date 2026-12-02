@@ -4,8 +4,8 @@
 *.exe binary
 *.dll binary
 *.cat binary
-*.inf text eol=crlf
-*.xml text eol=lf
+*.inf binary
+bin/vdd/* binary
 *.ico binary
 *.png binary
 *.jpg binary
